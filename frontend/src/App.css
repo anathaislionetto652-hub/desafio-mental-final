@@ -1,0 +1,154 @@
+/* Tarjeta principal de la vista activa */
+section {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+/* Sub-secciones internas (por ejemplo en StatsView) */
+section section {
+  max-width: none;
+  margin-top: 1.25rem;
+  padding: 1.15rem;
+  background-color: var(--surface-2);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Encabezado superior */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.55rem;
+  text-align: left;
+}
+
+/* Navegación en HomeView */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+nav a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.92rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+nav a:hover {
+  text-decoration: none;
+  background-color: #2f3640;
+  border-color: var(--primary);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+/* Listas de preguntas, ranking e historial */
+ul,
+ol {
+  margin: 0.85rem 0;
+  padding-left: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+li {
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+li:hover {
+  border-color: #454f5e;
+  transform: translateY(-1px);
+}
+
+/* Opciones de respuesta en GameView */
+section > div > div:has(button[aria-pressed]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 1.25rem;
+}
+
+section > div > div:has(button[aria-pressed]) button {
+  justify-content: flex-start;
+  text-align: left;
+  padding: 0.85rem 1rem;
+}
+
+/* Filas de opciones dentro de QuestionFormModal */
+[role="dialog"] form > div:has(input[type="radio"]) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 0.75rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+/* Pie de formularios y modales */
+form > div:last-child,
+[role="dialog"] > div > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  #root {
+    justify-content: flex-start;
+    padding: 0.85rem 0.65rem 2rem;
+  }
+
+  section {
+    padding: 1.25rem;
+  }
+
+  h1 {
+    font-size: 1.45rem;
+  }
+
+  [role="dialog"] form > div:has(input[type="radio"]) {
+    grid-template-columns: 1fr;
+  }
+}

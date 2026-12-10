@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Usuario {
+  id           Int       @id @default(autoincrement())
+  nombre       String    @db.VarChar(120)
+  email        String    @unique @db.VarChar(180)
+  passwordHash String    @db.VarChar(255)
+  rol          String    @default("usuario") @db.VarChar(30)
+  creadoEn     DateTime  @default(now())
+  partidas     Partida[]
+
+  @@map("usuarios")
+}
+
+model Pregunta {
+  id         Int       @id @default(autoincrement())
+  categoria  String    @db.VarChar(80)
+  enunciado  String    @db.Text
+  creadoEn   DateTime  @default(now())
+  opciones   Opcion[]
+
+  @@map("preguntas")
+}
+
+model Opcion {
+  id         Int      @id @default(autoincrement())
+  preguntaId Int
+  texto      String   @db.VarChar(255)
+  esCorrecta Boolean  @default(false)
+  pregunta   Pregunta @relation(fields: [preguntaId], references: [id], onDelete: Cascade)
+
+  @@map("opciones")
+}
+
+model Partida {
+  id             Int       @id @default(autoincrement())
+  usuarioId      Int
+  categoria      String    @db.VarChar(80)
+  estado         String    @default("en_curso") @db.VarChar(30)
+  puntaje        Int       @default(0)
+  aciertos       Int       @default(0)
+  totalPreguntas Int       @default(0)
+  creadaEn       DateTime  @default(now())
+  finalizadaEn   DateTime?
+  usuario        Usuario   @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@map("partidas")
+}
